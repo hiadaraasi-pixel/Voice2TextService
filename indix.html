@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice2Text Service</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0b1b3a,#061024);
+color:white;
+}
+
+header{
+text-align:center;
+padding:60px 20px;
+}
+
+h1{
+font-size:45px;
+margin:0;
+}
+
+h1 span{
+color:#f7b500;
+}
+
+p{
+color:#cfd6e6;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#111f3d;
+padding:20px;
+margin:15px 0;
+border-radius:15px;
+box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+.buttons{
+text-align:center;
+margin-top:20px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 25px;
+margin:10px;
+border-radius:10px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* --- الأزرار الملونة --- */
+.facebook{
+background:#1877f2;
+color:white;
+}
+
+.telegram{
+background:#229ED9;
+color:white;
+}
+
+.order{
+background:#f7b500;
+color:black;
+}
+
+ul{
+text-align:right;
+}
+
+.price{
+display:flex;
+justify-content:space-around;
+flex-wrap:wrap;
+}
+
+.price div{
+background:#0f2a55;
+padding:15px;
+margin:10px;
+border-radius:10px;
+width:200px;
+text-align:center;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+background:#f7b500;
+font-weight:bold;
+cursor:pointer;
+}
+
+footer{
+text-align:center;
+padding:20px;
+color:#aaa;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Voice<span>2Text</span> Service</h1>
+<p>خدمة احترافية لتحويل الصوت إلى نص بسرعة ودقة عالية</p>
+
+<div class="buttons">
+  <!-- ✅ زر فيسبوك (اختياري يمكنك حذفه) -->
+  <a class="btn facebook" href="https://www.facebook.com/share/197kh3o7di/">فيسبوك</a>
+  <!-- ✅ زر تيليغرام -->
+  <a class="btn telegram" href="https://t.me/Voice2TextService" target="_blank">تيليغرام</a>
+</div>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🚀 ماذا نقدم؟</h2>
+<p>
+نقوم بتحويل أي تسجيل صوتي إلى نص مكتوب بشكل دقيق وسريع
+(محاضرات – مقابلات – ملاحظات – ملفات صوتية)
+</p>
+</div>
+
+<div class="card">
+<h2>⭐ المميزات</h2>
+<ul>
+<li>سرعة في التسليم</li>
+<li>دقة عالية في الكتابة</li>
+<li>سعر مناسب جداً</li>
+<li>دعم للطلاب والمحاضرات</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>💰 الأسعار</h2>
+<div class="price">
+<div>
+<p>10 دقائق</p>
+<b>1$</b>
+</div>
+<div>
+<p>30 دقيقة</p>
+<b>3$</b>
+</div>
+<div>
+<p>ساعة كاملة</p>
+<b>5$</b>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>📩 اطلب الخدمة الآن</h2>
+
+<form onsubmit="sendToTelegram(event)">
+<input id="name" placeholder="اسمك" required>
+<input id="contact" placeholder="رقم أو تيليغرام" required>
+<textarea id="msg" placeholder="اكتب تفاصيل الصوت (المدة، النوع...)" required></textarea>
+<button type="submit">إرسال الطلب إلى تيليغرام</button>
+</form>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Voice2Text Service - جميع الحقوق محفوظة
+</footer>
+
+<script>
+function sendToTelegram(event) {
+  event.preventDefault(); // منع إعادة تحميل الصفحة
+
+  let name = document.getElementById("name").value.trim();
+  let contact = document.getElementById("contact").value.trim();
+  let msg = document.getElementById("msg").value.trim();
+
+  if (!name || !contact || !msg) {
+    alert("الرجاء ملء جميع الحقول");
+    return;
+  }
+
+  // بناء الرسالة التي ستظهر في تيليغرام
+  let message = "طلب تفريغ صوتي جديد:\n";
+  message += "الاسم: " + name + "\n";
+  message += "للتواصل: " + contact + "\n";
+  message += "التفاصيل: " + msg;
+
+  // ترميز الرسالة لتكون صالحة للرابط
+  let encodedMessage = encodeURIComponent(message);
+
+  // ⚠️ استبدل YourUsername بمعرف تيليغرام الخاص بك
+  let telegramURL = "https://t.me/Voice2TextService?text=" + encodedMessage;
+
+  // فتح تيليغرام في نافذة جديدة
+  window.open(telegramURL, "_blank");
+}
+</script>
+
+</body>
+</html>
